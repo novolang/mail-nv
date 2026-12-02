@@ -43,16 +43,6 @@ use mailerror
 
 // ── Private helpers ──────────────────────────────────────────────────
 
-// Whether an octet is a decimal digit.
-fn digit_byte(b: Int) -> Bool
-    b >= '0' and b <= '9'
-
-// Whether an octet is an ASCII letter.
-fn alpha_byte(b: Int) -> Bool
-    if b >= 'A' and b <= 'Z'
-        return true
-    b >= 'a' and b <= 'z'
-
 // `n` as two digits, which is how RFC 5322 § 3.3 writes a day, an hour
 // or an offset component.
 fn pad2(n: Int) -> Str
@@ -161,24 +151,24 @@ fn next_token(s: Str, from: Int) -> (DateTokenKind, Int, Str)
     while i < n
         let b = str.byte_at_or(s, i, 0)
         match b
-            43 | 45            =>
+            43 | 45                =>
                 var k = i + 1
-                while k < n and digit_byte(str.byte_at_or(s, k, 0))
+                while k < n and ascii.is_digit(str.byte_at_or(s, k, 0))
                     k = k + 1
                 if k == i + 5
                     return (DateTokenOffset, k, str.slice(s, i, k))
                 i = i + 1
-            _ if digit_byte(b) =>
+            _ if ascii.is_digit(b) =>
                 var k = i
-                while k < n and digit_byte(str.byte_at_or(s, k, 0))
+                while k < n and ascii.is_digit(str.byte_at_or(s, k, 0))
                     k = k + 1
                 return (DateTokenNumber, k, str.slice(s, i, k))
-            _ if alpha_byte(b) =>
+            _ if ascii.is_alpha(b) =>
                 var k = i
-                while k < n and alpha_byte(str.byte_at_or(s, k, 0))
+                while k < n and ascii.is_alpha(str.byte_at_or(s, k, 0))
                     k = k + 1
                 return (DateTokenWord, k, str.slice(s, i, k))
-            _                  =>
+            _                      =>
                 i = i + 1
     (DateTokenEnd, n, "")
 

@@ -1,6 +1,6 @@
 [package]
 name        = "mail-nv"
-version     = "0.1.1"
+version     = "0.1.2"
 description = "RFC 5322 messages and MIME, both directions: a message parsed into typed headers — addresses, dates over calendar-nv, message identifiers, content types with their parameters — and a tree of parts whose bodies are spans into the caller's octets, and built back with correct folding, encoded words and transfer encodings.  No socket: smtp-nv sends what this writes and dkim-nv signs it."
 license     = "Apache-2.0"
 
@@ -29,7 +29,7 @@ category    = "networking"
 tags        = ["email", "mime", "rfc-5322", "rfc-2045", "rfc-2047", "message", "smtp", "attachment"]
 repository  = "https://github.com/novolang/mail-nv"
 maintainers = ["novo-lang"]
-novo        = ">= 0.26.3"
+novo        = ">= 0.26.10"
 
 # A library: no `main`, so `novo pkg build` type-checks and
 # effect-checks every module under `src/` and writes no binary.
